@@ -4,7 +4,7 @@
     "prettier": "prettier --write ./"
   },
   "dependencies": {
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "prettier-plugin-sh": "^0.20.2"
   }
 }
