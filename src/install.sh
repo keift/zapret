@@ -995,7 +995,7 @@ done
 if [ "${dev}" = true ]; then
   bypass_methods="--dpi-desync=fake --dpi-desync-ttl=3"
 else
-  if curl -V | grep -iq "HTTP3"; then
+  if curl --version | grep -iq "http3"; then
     blockcheck_results=$(echo -e "${blockcheck_domain}\n\nN\n\n\nN\n3\n\n\n\n" | /opt/zapret/blockcheck.sh 2> "${log_redirects}")
   else
     blockcheck_results=$(echo -e "${blockcheck_domain}\n\nN\n\n\n3\n\n\n\n" | /opt/zapret/blockcheck.sh 2> "${log_redirects}")
