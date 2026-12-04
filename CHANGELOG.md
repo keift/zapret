@@ -4,7 +4,7 @@
 
 ### Added
 
-- **Blockcheck percentage indicator.** View the status as a percentage during the block check.
+- **Blockcheck percentage indicator.** View the status as a percentage during the blockcheck.
 
 ## v1.3
 
