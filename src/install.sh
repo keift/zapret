@@ -964,6 +964,8 @@ else
   percent_suffix="%"
 fi
 
+echo -e "  ${legible}${step_message}${reset}"
+
 blockcheck_domains=(
   "discord.com"
   "facebook.com"
@@ -1010,8 +1012,6 @@ else
   blockcheck_results=""
   test_count=0
   percent=0
-
-  echo -e "  ${legible}${step_message} ${percent_prefix}0${percent_suffix}${reset}"
 
   while read -r line; do
     blockcheck_results+="${line}"$'\n'
