@@ -1016,7 +1016,7 @@ else
   while read -r line; do
     blockcheck_results+="${line}"$'\n'
 
-    if echo "${line}" | grep -iq -- "- curl_test"; then
+    if echo "${line}" | grep -iq -- "- curl_test_https"; then
       test_count=$((test_count + 1))
       percent=$((test_count * 99 / 250))
 
