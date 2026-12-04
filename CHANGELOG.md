@@ -1,5 +1,11 @@
 # Change Log
 
+## v1.4
+
+### Added
+
+- **Blockcheck percentage indicator.** View the status as a percentage during the block check.
+
 ## v1.3
 
 ### Added

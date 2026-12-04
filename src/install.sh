@@ -951,11 +951,17 @@ echo -e "\n\n" | /opt/zapret/install_prereq.sh &> "${log_redirects}"
 /opt/zapret/install_bin.sh &> "${log_redirects}"
 
 if [ "${country_code}" = "RU" ]; then
-  echo -e "  ${legible}Поиск методов обхода блокировок доступа...${reset}"
+  step_message="Поиск методов обхода блокировок доступа..."
+  percent_prefix=""
+  percent_suffix="%"
 elif [ "${country_code}" = "TR" ]; then
-  echo -e "  ${legible}Erişim engelleri aşma yöntemleri aranıyor...${reset}"
+  step_message="Erişim engelleri aşma yöntemleri aranıyor..."
+  percent_prefix="%"
+  percent_suffix=""
 else
-  echo -e "  ${legible}Searching for methods to bypass access blocks...${reset}"
+  step_message="Searching for methods to bypass access blocks..."
+  percent_prefix=""
+  percent_suffix="%"
 fi
 
 blockcheck_domains=(
@@ -996,10 +1002,39 @@ if [ "${dev}" = true ]; then
   bypass_methods="--dpi-desync=fake --dpi-desync-ttl=3"
 else
   if curl --version | grep -iq "http3"; then
-    blockcheck_results=$(echo -e "${blockcheck_domain}\n\nN\n\n\nN\n3\nY\n\n\n" | /opt/zapret/blockcheck.sh 2> "${log_redirects}")
+    blockcheck_input="${blockcheck_domain}\n\nN\n\n\nN\n3\nY\n\n\n"
   else
-    blockcheck_results=$(echo -e "${blockcheck_domain}\n\nN\n\n\n3\nY\n\n\n" | /opt/zapret/blockcheck.sh 2> "${log_redirects}")
+    blockcheck_input="${blockcheck_domain}\n\nN\n\n\n3\nY\n\n\n"
   fi
+
+  blockcheck_results=""
+  test_count=0
+  percent=0
+
+  echo -e "  ${legible}${step_message} ${percent_prefix}0${percent_suffix}${reset}"
+
+  while read -r line; do
+    blockcheck_results+="${line}"$'\n'
+
+    if echo "${line}" | grep -iq -- "- curl_test"; then
+      test_count=$((test_count + 1))
+      percent=$((test_count * 99 / 250))
+
+      [ "${percent}" -gt 99 ] && percent=99
+
+      echo -e "\033[A\r  ${legible}${step_message} ${percent_prefix}${percent}${percent_suffix}${reset}\033[K"
+    fi
+  done < <(echo -e "${blockcheck_input}" | /opt/zapret/blockcheck.sh 2> "${log_redirects}")
+
+  while [ "${percent}" -lt 100 ]; do
+    percent=$((percent + 1))
+
+    echo -e "\033[A\r  ${legible}${step_message} ${percent_prefix}${percent}${percent_suffix}${reset}\033[K"
+
+    sleep 0.1
+  done
+
+  echo -e "\033[A\r  ${legible}${step_message}${reset}\033[K"
 
   [ "${debug}" = true ] && echo "${blockcheck_results}"
 
