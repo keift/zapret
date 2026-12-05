@@ -987,7 +987,7 @@ for domain in "${blockcheck_domains[@]}"; do
 done
 
 while [ $# -gt 0 ]; do
-  if echo "${1}" | grep -iq "^--blockcheck-domain="; then
+  if echo "${1}" | grep -q "^--blockcheck-domain="; then
     blockcheck_domain="${1#*=}"
 
     shift
@@ -1003,22 +1003,31 @@ done
 if [ "${dev}" = true ]; then
   bypass_methods="--dpi-desync=fake --dpi-desync-ttl=3"
 else
-  if curl --version | grep -iq "http3"; then
+  if curl --version | grep -q "HTTP3"; then
     blockcheck_input="${blockcheck_domain}\n\nN\n\n\nN\n3\n\n\n\n"
   else
     blockcheck_input="${blockcheck_domain}\n\nN\n\n\n3\n\n\n\n"
   fi
 
   blockcheck_results=""
-  test_count=0
-  percent=0
+  available_count=0
+  unavailable_count=0
 
   while read -r line; do
     blockcheck_results+="${line}"$'\n'
 
-    if echo "${line}" | grep -iq -- "- curl_test_https"; then
-      test_count=$((test_count + 1))
-      percent=$((test_count * 99 / 250))
+    if echo "${line}" | grep -q "\[attempt [0-9]*\] AVAILABLE"; then
+      available_count=$((available_count + 1))
+      progress=$((available_count * 10 + unavailable_count))
+      percent=$((progress * 99 / 1000))
+
+      [ "${percent}" -gt 99 ] && percent=99
+
+      echo -e "\033[A\r  ${legible}${step_message} ${percent_prefix}${percent}${percent_suffix}${reset}\033[K"
+    elif echo "${line}" | grep -q "UNAVAILABLE"; then
+      unavailable_count=$((unavailable_count + 1))
+      progress=$((available_count * 10 + unavailable_count))
+      percent=$((progress * 99 / 1000))
 
       [ "${percent}" -gt 99 ] && percent=99
 
@@ -1034,11 +1043,13 @@ else
     sleep 0.1
   done
 
+  sleep 1
+
   echo -e "\033[A\r  ${legible}${step_message}${reset}\033[K"
 
   [ "${debug}" = true ] && echo "${blockcheck_results}"
 
-  bypass_results=$(echo "${blockcheck_results}" | sed -n "/^\* SUMMARY/,/^\$/ { /^\* SUMMARY/d; /^\$/d; p; }" | grep -E "curl_test_https[^ ]* ipv[0-9] ${blockcheck_domain} : nfqws")
+  bypass_results=$(echo "${blockcheck_results}" | sed -n "/^\* SUMMARY/,/^\$/ { /^\* SUMMARY/d; /^\$/d; p; }" | grep "curl_test_https[^ ]* ipv[0-9]* ${blockcheck_domain} : nfqws")
 
   if [ "${strict}" = true ]; then
     bypass_target="tail"
@@ -1046,7 +1057,7 @@ else
     bypass_target="head"
   fi
 
-  if echo "${bypass_results}" | grep -iq "ttl"; then
+  if echo "${bypass_results}" | grep -q "ttl"; then
     bypass_methods=$(echo "${bypass_results}" | grep "ttl" | "${bypass_target}" -n 1)
   else
     bypass_methods=$(echo "${bypass_results}" | "${bypass_target}" -n 1)
@@ -1055,7 +1066,7 @@ else
   bypass_methods=$(echo "${bypass_methods}" | sed "s/.*nfqws //" | sed -z "s/^[[:space:]]*//; s/[[:space:]]*\$//")
 fi
 
-if echo "${blockcheck_results}" | grep -iq "nftables queue support is not available"; then
+if echo "${blockcheck_results}" | grep -q "nftables queue support is not available"; then
   echo -e "Y\n\n" | /opt/zapret/uninstall_easy.sh &> "${log_redirects}"
   rm -rf /opt/zapret &> "${log_redirects}"
 
@@ -1090,7 +1101,7 @@ if echo "${blockcheck_results}" | grep -iq "nftables queue support is not availa
   exit 1
 fi
 
-if ! echo "${bypass_methods}" | grep -iq -- "--"; then
+if ! echo "${bypass_methods}" | grep -q -- "--"; then
   echo -e "Y\n\n" | /opt/zapret/uninstall_easy.sh &> "${log_redirects}"
   rm -rf /opt/zapret &> "${log_redirects}"
 
@@ -1140,16 +1151,16 @@ fi
 
 prototype_installation_results=$(echo -e "\n\n\n\n\n\n\n\n\n\n\n\n" | /opt/zapret/install_easy.sh 2> "${log_redirects}")
 
-if echo "${prototype_installation_results}" | grep -iq "system is not either systemd"; then
+if echo "${prototype_installation_results}" | grep -q "system is not either systemd"; then
   prototype_installation_results=$(echo -e "Y\n\n\n\n\n\n\n\n\n\n\n\n\n" | /opt/zapret/install_easy.sh 2> "${log_redirects}")
 
-  if echo "${prototype_installation_results}" | grep -iq "readonly system detected"; then
+  if echo "${prototype_installation_results}" | grep -q "READONLY SYSTEM DETECTED"; then
     installation_results=$(echo -e "Y\nY\n\n\n\n4\n\n\nY\n\n\n\n\n\n" | /opt/zapret/install_easy.sh 2> "${log_redirects}")
   else
     installation_results=$(echo -e "Y\n\n\n\n4\n\n\nY\n\n\n\n\n\n" | /opt/zapret/install_easy.sh 2> "${log_redirects}")
   fi
 else
-  if echo "${prototype_installation_results}" | grep -iq "readonly system detected"; then
+  if echo "${prototype_installation_results}" | grep -q "READONLY SYSTEM DETECTED"; then
     installation_results=$(echo -e "Y\n\n\n\n4\n\n\nY\n\n\n\n\n\n" | /opt/zapret/install_easy.sh 2> "${log_redirects}")
   else
     installation_results=$(echo -e "\n\n\n4\n\n\nY\n\n\n\n\n\n" | /opt/zapret/install_easy.sh 2> "${log_redirects}")
@@ -1158,7 +1169,7 @@ fi
 
 [ "${debug}" = true ] && echo "${installation_results}"
 
-if echo "${installation_results}" | grep -iq "readonly system detected"; then
+if echo "${installation_results}" | grep -q "READONLY SYSTEM DETECTED"; then
   cp -f /opt/zapret/init.d/systemd/zapret.service /etc/systemd/system/zapret.service &> "${log_redirects}"
 
   cp -f /opt/zapret/init.d/systemd/zapret-list-update.service /etc/systemd/system/zapret-list-update.service &> "${log_redirects}"
@@ -1181,7 +1192,7 @@ if echo "${installation_results}" | grep -iq "readonly system detected"; then
 
   enable_service nfqws@
   start_service nfqws@
-elif echo "${installation_results}" | grep -iq "could not start zapret service"; then
+elif echo "${installation_results}" | grep -q "could not start zapret service"; then
   echo -e "Y\n\n" | /opt/zapret/uninstall_easy.sh &> "${log_redirects}"
   rm -rf /opt/zapret &> "${log_redirects}"
 
@@ -1202,7 +1213,7 @@ elif echo "${installation_results}" | grep -iq "could not start zapret service";
   exit 1
 fi
 
-echo "${installation_results}" | grep -iq "system is not either systemd" && init_zapret
+echo "${installation_results}" | grep -q "system is not either systemd" && init_zapret
 
 enable_service zapret
 start_service zapret
