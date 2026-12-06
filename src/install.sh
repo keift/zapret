@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 
 strict=false
+parallel=false
 dev=false
 debug=false
 
 for arg in "${@}"; do
   [ "${arg}" = "--strict" ] && strict=true
+  [ "${arg}" = "--parallel" ] && parallel=true
   [ "${arg}" = "--dev" ] && dev=true
   [ "${arg}" = "--debug" ] && debug=true
 done
@@ -1003,10 +1005,16 @@ done
 if [ "${dev}" = true ]; then
   bypass_methods="--dpi-desync=fake --dpi-desync-ttl=3"
 else
-  if curl --version | grep -q "HTTP3"; then
-    blockcheck_input="${blockcheck_domain}\n\nN\n\n\nN\n3\n\n\n\n"
+  if [ "${parallel}" = true ]; then
+    parallel_answer="Y"
   else
-    blockcheck_input="${blockcheck_domain}\n\nN\n\n\n3\n\n\n\n"
+    parallel_answer="N"
+  fi
+
+  if curl --version | grep -q "HTTP3"; then
+    blockcheck_input="${blockcheck_domain}\n\nN\n\n\nN\n3\n${parallel_answer}\n\n\n"
+  else
+    blockcheck_input="${blockcheck_domain}\n\nN\n\n\n3\n${parallel_answer}\n\n\n"
   fi
 
   blockcheck_results=""

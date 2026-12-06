@@ -502,9 +502,6 @@ else
   echo -e "  ${legible}Uninstalling Zapret...${reset}"
 fi
 
-echo -e "Y\n\n" | /opt/zapret/uninstall_easy.sh &> "${log_redirects}"
-rm -rf /opt/zapret &> "${log_redirects}"
-
 systemctl disable zapret &> "${log_redirects}"
 systemctl stop zapret &> "${log_redirects}"
 
@@ -527,6 +524,9 @@ rm -f /etc/systemd/system/zapret-list-update.timer &> "${log_redirects}"
 
 rm -f /etc/systemd/system/tpws@.service &> "${log_redirects}"
 rm -f /etc/systemd/system/nfqws@.service &> "${log_redirects}"
+
+echo -e "Y\n\n" | /opt/zapret/uninstall_easy.sh &> "${log_redirects}"
+rm -rf /opt/zapret &> "${log_redirects}"
 
 if [ "${country_code}" = "RU" ]; then
   echo -e "  ${legible}Zapret успешно удален.${reset}"
