@@ -511,19 +511,10 @@ systemctl stop zapret-list-update &> "${log_redirects}"
 systemctl disable zapret-list-update.timer &> "${log_redirects}"
 systemctl stop zapret-list-update.timer &> "${log_redirects}"
 
-systemctl disable tpws@ &> "${log_redirects}"
-systemctl stop tpws@ &> "${log_redirects}"
-
-systemctl disable nfqws@ &> "${log_redirects}"
-systemctl stop nfqws@ &> "${log_redirects}"
-
 rm -f /etc/systemd/system/zapret.service &> "${log_redirects}"
 
 rm -f /etc/systemd/system/zapret-list-update.service &> "${log_redirects}"
 rm -f /etc/systemd/system/zapret-list-update.timer &> "${log_redirects}"
-
-rm -f /etc/systemd/system/tpws@.service &> "${log_redirects}"
-rm -f /etc/systemd/system/nfqws@.service &> "${log_redirects}"
 
 echo -e "Y\n\n" | /opt/zapret/uninstall_easy.sh &> "${log_redirects}"
 rm -rf /opt/zapret &> "${log_redirects}"

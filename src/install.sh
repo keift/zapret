@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
 
 strict=false
-parallel=false
 dev=false
 debug=false
 
 for arg in "${@}"; do
   [ "${arg}" = "--strict" ] && strict=true
-  [ "${arg}" = "--parallel" ] && parallel=true
   [ "${arg}" = "--dev" ] && dev=true
   [ "${arg}" = "--debug" ] && debug=true
 done
@@ -1005,16 +1003,10 @@ done
 if [ "${dev}" = true ]; then
   bypass_methods="--dpi-desync=fake --dpi-desync-ttl=3"
 else
-  if [ "${parallel}" = true ]; then
-    parallel_answer="Y"
-  else
-    parallel_answer="N"
-  fi
-
   if curl --version | grep -q "HTTP3"; then
-    blockcheck_input="${blockcheck_domain}\n\nN\n\n\nN\n3\n${parallel_answer}\n\n\n"
+    blockcheck_input="${blockcheck_domain}\n\nN\n\n\nN\n3\n\n\n\n"
   else
-    blockcheck_input="${blockcheck_domain}\n\nN\n\n\n3\n${parallel_answer}\n\n\n"
+    blockcheck_input="${blockcheck_domain}\n\nN\n\n\n3\n\n\n\n"
   fi
 
   blockcheck_results=""
@@ -1183,9 +1175,6 @@ if echo "${installation_results}" | grep -q "READONLY SYSTEM DETECTED"; then
   cp -f /opt/zapret/init.d/systemd/zapret-list-update.service /etc/systemd/system/zapret-list-update.service &> "${log_redirects}"
   cp -f /opt/zapret/init.d/systemd/zapret-list-update.timer /etc/systemd/system/zapret-list-update.timer &> "${log_redirects}"
 
-  cp -f /opt/zapret/init.d/systemd/tpws@.service /etc/systemd/system/tpws@.service &> "${log_redirects}"
-  cp -f /opt/zapret/init.d/systemd/nfqws@.service /etc/systemd/system/nfqws@.service &> "${log_redirects}"
-
   enable_service zapret
   start_service zapret
 
@@ -1194,12 +1183,6 @@ if echo "${installation_results}" | grep -q "READONLY SYSTEM DETECTED"; then
 
   enable_service zapret-list-update.timer
   start_service zapret-list-update.timer
-
-  enable_service tpws@
-  start_service tpws@
-
-  enable_service nfqws@
-  start_service nfqws@
 elif echo "${installation_results}" | grep -q "could not start zapret service"; then
   echo -e "Y\n\n" | /opt/zapret/uninstall_easy.sh &> "${log_redirects}"
   rm -rf /opt/zapret &> "${log_redirects}"
