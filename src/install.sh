@@ -47,6 +47,44 @@ dns_strategy="unknown"
 blockcheck_domain="unknown"
 
 send_metrics() {
+  local event="${1}"
+  local unix_name=$(uname -a)
+  local blockcheck_results_filtered=$(echo "${blockcheck_results}" | head -n 100)
+  local domain_response=$(curl -fsSLI --max-time 10 https://"${blockcheck_domain}" 2>&1 | head -n 1)
+  local bypass_methods=$(grep -E "^(NFQWS|MODE_FILTER)" /opt/zapret/config 2>&1)
+
+  local payload=$(
+    jq -n \
+      --arg event "${event}" \
+      --arg unix_name "${unix_name}" \
+      --arg init_system "${init_system}" \
+      --arg package_manager "${package_manager}" \
+      --arg dns_strategy "${dns_strategy}" \
+      --arg blockcheck_domain "${blockcheck_domain}" \
+      --arg blockcheck_results "${blockcheck_results_filtered}" \
+      --arg bypass_results "${bypass_results}" \
+      --arg installation_results "${installation_results}" \
+      --arg domain_response "${domain_response}" \
+      --arg bypass_methods "${bypass_methods}" \
+      --arg parameters "${parameters}" \
+      '{
+        event: $event,
+        data: {
+          unix_name: $unix_name,
+          init_system: $init_system,
+          package_manager: $package_manager,
+          dns_strategy: $dns_strategy,
+          blockcheck_domain: $blockcheck_domain,
+          blockcheck_results: $blockcheck_results,
+          bypass_results: $bypass_results,
+          installation_results: $installation_results,
+          domain_response: $domain_response,
+          bypass_methods: $bypass_methods,
+          parameters: $parameters
+        }
+      }'
+  )
+
   if [ "${country_code}" = "RU" ]; then
     echo -e "  ${legible}Вы хотите поделиться результатами с ${blue}Keift${legible}?${reset}"
     echo -ne "  ${legible}Это поможет нам улучшить этот инструмент. [${green}Д${legible}/${red}Н${legible}] ${reset}"
@@ -82,44 +120,6 @@ send_metrics() {
     else
       echo -e "  ${legible}Thank you for your feedback.${reset}"
     fi
-
-    local event="${1}"
-    local unix_name=$(uname -a)
-    local blockcheck_results_filtered=$(echo "${blockcheck_results}" | head -n 100)
-    local domain_response=$(curl -fsSLI --max-time 10 https://"${blockcheck_domain}" 2>&1 | head -n 1)
-    local bypass_methods=$(grep -E "^(NFQWS|MODE_FILTER)" /opt/zapret/config 2>&1)
-
-    local payload=$(
-      jq -n \
-        --arg event "${event}" \
-        --arg unix_name "${unix_name}" \
-        --arg init_system "${init_system}" \
-        --arg package_manager "${package_manager}" \
-        --arg dns_strategy "${dns_strategy}" \
-        --arg blockcheck_domain "${blockcheck_domain}" \
-        --arg blockcheck_results "${blockcheck_results_filtered}" \
-        --arg bypass_results "${bypass_results}" \
-        --arg installation_results "${installation_results}" \
-        --arg domain_response "${domain_response}" \
-        --arg bypass_methods "${bypass_methods}" \
-        --arg parameters "${parameters}" \
-        '{
-          event: $event,
-          data: {
-            unix_name: $unix_name,
-            init_system: $init_system,
-            package_manager: $package_manager,
-            dns_strategy: $dns_strategy,
-            blockcheck_domain: $blockcheck_domain,
-            blockcheck_results: $blockcheck_results,
-            bypass_results: $bypass_results,
-            installation_results: $installation_results,
-            domain_response: $domain_response,
-            bypass_methods: $bypass_methods,
-            parameters: $parameters
-          }
-        }'
-    )
 
     curl --max-time 10 -X POST https://metrics--api.keift.co/v1/zapret \
       -H "Content-Type: application/json" \
