@@ -762,7 +762,7 @@ else
 fi
 
 if [ "${init_system}" = "systemd" ]; then
-  curl -fsSL https://raw.github.com/keift/dnsd/refs/heads/main/install.sh | bash -s -- --updates &> /dev/null
+  curl -fsSL https://raw.github.com/keift/dnsd/refs/heads/main/install.sh | bash &> /dev/null
 
   while [ ! -f /opt/dnsd/state/strategy ] || [ "$(cat /opt/dnsd/state/strategy)" = "local" ]; do
     sleep 10
