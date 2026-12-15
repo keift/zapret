@@ -764,13 +764,13 @@ fi
 if [ "${init_system}" = "systemd" ]; then
   curl -fsSL https://raw.github.com/keift/dnsd/refs/heads/main/install.sh | bash &> /dev/null
 
-  while [ ! -f /opt/dnsd/state/strategy ] || [ "$(cat /opt/dnsd/state/strategy)" = "local" ]; do
+  while [ ! -f /opt/dnsd/var/strategy ] || [ "$(cat /opt/dnsd/var/strategy)" = "local" ]; do
     sleep 10
   done
 
-  if [ "$(cat /opt/dnsd/state/strategy)" = "dns_over_tls" ]; then
+  if [ "$(cat /opt/dnsd/var/strategy)" = "dns_over_tls" ]; then
     dns_strategy="dns_over_tls"
-  elif [ "$(cat /opt/dnsd/state/strategy)" = "dnscrypt" ]; then
+  elif [ "$(cat /opt/dnsd/var/strategy)" = "dnscrypt" ]; then
     dns_strategy="dnscrypt"
   fi
 else
