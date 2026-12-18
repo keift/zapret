@@ -981,9 +981,21 @@ blockcheck_domains=(
 )
 
 for domain in "${blockcheck_domains[@]}"; do
-  blockcheck_domain="${domain}"
+  reachable=false
 
-  curl -fsSL --max-time 10 https://"${domain}" &> /dev/null || break
+  for i in {1..3}; do
+    if curl -fsSL --max-time 10 https://"${domain}" &> /dev/null; then
+      reachable=true
+
+      break
+    fi
+  done
+
+  if [ "${reachable}" = false ]; then
+    blockcheck_domain="${domain}"
+
+    break
+  fi
 done
 
 while [ $# -gt 0 ]; do
