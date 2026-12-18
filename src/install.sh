@@ -981,6 +981,8 @@ blockcheck_domains=(
 )
 
 for domain in "${blockcheck_domains[@]}"; do
+  blockcheck_domain="${domain}"
+
   reachable=false
 
   for i in {1..3}; do
@@ -991,11 +993,7 @@ for domain in "${blockcheck_domains[@]}"; do
     fi
   done
 
-  if [ "${reachable}" = false ]; then
-    blockcheck_domain="${domain}"
-
-    break
-  fi
+  [ "${reachable}" = false ] && break
 done
 
 while [ $# -gt 0 ]; do
