@@ -737,11 +737,11 @@ if ! command -v dig &> /dev/null \
   echo ""
 
   if [ "${country_code}" = "RU" ]; then
-    echo -e "  ${legible}${yellow}${bold}СОВЕТ  ${reset}${yellow}После обновления системы может потребоваться перезагрузить устройство.${reset}"
+    echo -e "  ${yellow}${bold}СОВЕТ  ${reset}${yellow}После обновления системы может потребоваться перезагрузить устройство.${reset}"
   elif [ "${country_code}" = "TR" ]; then
-    echo -e "  ${legible}${yellow}${bold}İPUCU  ${reset}${yellow}Sisteminizi güncelledikten sonra cihazınızı yeniden başlatmanız gerekebilir.${reset}"
+    echo -e "  ${yellow}${bold}İPUCU  ${reset}${yellow}Sisteminizi güncelledikten sonra cihazınızı yeniden başlatmanız gerekebilir.${reset}"
   else
-    echo -e "  ${legible}${yellow}${bold}TIP  ${reset}${yellow}You may need to restart your device after updating your system.${reset}"
+    echo -e "  ${yellow}${bold}TIP  ${reset}${yellow}You may need to restart your device after updating your system.${reset}"
   fi
 
   echo ""
@@ -836,11 +836,11 @@ else
       echo ""
 
       if [ "${country_code}" = "RU" ]; then
-        echo -e "  ${legible}${yellow}${bold}СОВЕТ  ${reset}${yellow}После обновления системы может потребоваться перезагрузить устройство.${reset}"
+        echo -e "  ${yellow}${bold}СОВЕТ  ${reset}${yellow}После обновления системы может потребоваться перезагрузить устройство.${reset}"
       elif [ "${country_code}" = "TR" ]; then
-        echo -e "  ${legible}${yellow}${bold}İPUCU  ${reset}${yellow}Sisteminizi güncelledikten sonra cihazınızı yeniden başlatmanız gerekebilir.${reset}"
+        echo -e "  ${yellow}${bold}İPUCU  ${reset}${yellow}Sisteminizi güncelledikten sonra cihazınızı yeniden başlatmanız gerekebilir.${reset}"
       else
-        echo -e "  ${legible}${yellow}${bold}TIP  ${reset}${yellow}You may need to restart your device after updating your system.${reset}"
+        echo -e "  ${yellow}${bold}TIP  ${reset}${yellow}You may need to restart your device after updating your system.${reset}"
       fi
 
       echo ""
@@ -1085,11 +1085,11 @@ if echo "${blockcheck_results}" | grep -q "nftables queue support is not availab
   echo ""
 
   if [ "${country_code}" = "RU" ]; then
-    echo -e "  ${legible}${yellow}${bold}СОВЕТ  ${reset}${yellow}После обновления системы может потребоваться перезагрузить устройство.${reset}"
+    echo -e "  ${yellow}${bold}СОВЕТ  ${reset}${yellow}После обновления системы может потребоваться перезагрузить устройство.${reset}"
   elif [ "${country_code}" = "TR" ]; then
-    echo -e "  ${legible}${yellow}${bold}İPUCU  ${reset}${yellow}Sisteminizi güncelledikten sonra cihazınızı yeniden başlatmanız gerekebilir.${reset}"
+    echo -e "  ${yellow}${bold}İPUCU  ${reset}${yellow}Sisteminizi güncelledikten sonra cihazınızı yeniden başlatmanız gerekebilir.${reset}"
   else
-    echo -e "  ${legible}${yellow}${bold}TIP  ${reset}${yellow}You may need to restart your device after updating your system.${reset}"
+    echo -e "  ${yellow}${bold}TIP  ${reset}${yellow}You may need to restart your device after updating your system.${reset}"
   fi
 
   echo ""
@@ -1116,20 +1116,20 @@ if ! echo "${bypass_methods}" | grep -q -- "--"; then
   echo ""
 
   if [ "${country_code}" = "RU" ]; then
-    echo -e "  ${legible}${yellow}${bold}СОВЕТ  ${reset}${yellow}Отсутствие обнаруженных блокировок доступа означает, что DPI не применяется.${reset}"
-    echo -e "         ${legible}${yellow}Если в данный момент активно VPN-соединение, его необходимо отключить.${reset}"
-    echo -e "         ${legible}${yellow}Кроме того, причиной может быть и то, что ваш провайдер применяет блокировки только на уровне DNS.${reset}"
-    echo -e "         ${legible}${yellow}Но если блокировки всё равно не удаётся обойти, перезагрузите устройство и попробуйте снова.${reset}"
+    echo -e "  ${yellow}${bold}СОВЕТ  ${reset}${yellow}Отсутствие обнаруженных блокировок доступа означает, что DPI не применяется.${reset}"
+    echo -e "         ${yellow}Если в данный момент активно VPN-соединение, его необходимо отключить.${reset}"
+    echo -e "         ${yellow}Кроме того, причиной может быть и то, что ваш провайдер применяет блокировки только на уровне DNS.${reset}"
+    echo -e "         ${yellow}Но если блокировки всё равно не удаётся обойти, перезагрузите устройство и попробуйте снова.${reset}"
   elif [ "${country_code}" = "TR" ]; then
-    echo -e "  ${legible}${yellow}${bold}İPUCU  ${reset}${yellow}Erişim engelleri tespit edilmemesi, DPI uygulanmadığı anlamına gelir.${reset}"
-    echo -e "         ${legible}${yellow}Eğer şu anda aktif bir VPN bağlantısı mevcutsa bağlantıyı sonlandırmanız gerekir.${reset}"
-    echo -e "         ${legible}${yellow}Bunlar dışında ISS'nizin yalnızca DNS üzerinden erişim engelleri uygulaması da buna sebeptir.${reset}"
-    echo -e "         ${legible}${yellow}Fakat yine de erişim engelleri aşılamıyorsa, cihazınızı yeniden başlatıp tekrar deneyin.${reset}"
+    echo -e "  ${yellow}${bold}İPUCU  ${reset}${yellow}Erişim engelleri tespit edilmemesi, DPI uygulanmadığı anlamına gelir.${reset}"
+    echo -e "         ${yellow}Eğer şu anda aktif bir VPN bağlantısı mevcutsa bağlantıyı sonlandırmanız gerekir.${reset}"
+    echo -e "         ${yellow}Bunlar dışında ISS'nizin yalnızca DNS üzerinden erişim engelleri uygulaması da buna sebeptir.${reset}"
+    echo -e "         ${yellow}Fakat yine de erişim engelleri aşılamıyorsa, cihazınızı yeniden başlatıp tekrar deneyin.${reset}"
   else
-    echo -e "  ${legible}${yellow}${bold}TIP  ${reset}${yellow}No access blocks being detected means that DPI is not being applied.${reset}"
-    echo -e "       ${legible}${yellow}If a VPN connection is currently active, you need to disconnect it.${reset}"
-    echo -e "       ${legible}${yellow}Besides this, your ISP applying access blocks only at the DNS level can also be the cause.${reset}"
-    echo -e "       ${legible}${yellow}However, if the blocks still can't be bypassed, restart your device and try again.${reset}"
+    echo -e "  ${yellow}${bold}TIP  ${reset}${yellow}No access blocks being detected means that DPI is not being applied.${reset}"
+    echo -e "       ${yellow}If a VPN connection is currently active, you need to disconnect it.${reset}"
+    echo -e "       ${yellow}Besides this, your ISP applying access blocks only at the DNS level can also be the cause.${reset}"
+    echo -e "       ${yellow}However, if the blocks still can't be bypassed, restart your device and try again.${reset}"
   fi
 
   echo ""
