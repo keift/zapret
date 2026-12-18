@@ -986,7 +986,7 @@ for domain in "${blockcheck_domains[@]}"; do
   reachable=false
 
   for i in {1..3}; do
-    if curl -fsSL --max-time 10 https://"${domain}" &> /dev/null; then
+    if curl --max-time 10 https://"${domain}" &> /dev/null; then
       reachable=true
 
       break
