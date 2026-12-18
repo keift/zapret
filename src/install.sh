@@ -1108,7 +1108,7 @@ if ! echo "${bypass_methods}" | grep -q -- "--"; then
   if [ "${country_code}" = "RU" ]; then
     echo -e "  ${legible}Блокировок доступа не обнаружено.${reset}"
   elif [ "${country_code}" = "TR" ]; then
-    echo -e "  ${legible}Erişim engeli tespit edilmedi.${reset}"
+    echo -e "  ${legible}Erişim engelleri tespit edilmedi.${reset}"
   else
     echo -e "  ${legible}No access blocks detected.${reset}"
   fi
@@ -1116,20 +1116,20 @@ if ! echo "${bypass_methods}" | grep -q -- "--"; then
   echo ""
 
   if [ "${country_code}" = "RU" ]; then
-    echo -e "  ${legible}${yellow}${bold}СОВЕТ  ${reset}${yellow}Отсутствие обнаруженных блокировок доступа указывает на то, что ваш провайдер не применяет DPI.${reset}"
-    echo -e "         ${legible}${yellow}Это означает, что они применяют блокировку доступа только через DNS.${reset}"
-    echo -e "         ${legible}${yellow}Шифрования ваших DNS-запросов достаточно для обхода этих блокировок.${reset}"
-    echo -e "         ${legible}${yellow}Однако, если обойти блокировки по-прежнему не удается, перезагрузите устройство и попробуйте снова.${reset}"
+    echo -e "  ${legible}${yellow}${bold}СОВЕТ  ${reset}${yellow}Отсутствие обнаруженных блокировок доступа означает, что DPI не применяется.${reset}"
+    echo -e "         ${legible}${yellow}Если в данный момент активно VPN-соединение, его необходимо отключить.${reset}"
+    echo -e "         ${legible}${yellow}Кроме того, причиной может быть и то, что ваш провайдер применяет блокировки только на уровне DNS.${reset}"
+    echo -e "         ${legible}${yellow}Но если блокировки всё равно не удаётся обойти, перезагрузите устройство и попробуйте снова.${reset}"
   elif [ "${country_code}" = "TR" ]; then
-    echo -e "  ${legible}${yellow}${bold}İPUCU  ${reset}${yellow}Erişim engeli tespit edilmemesi, ISS'nizin DPI uygulamadığını gösterir.${reset}"
-    echo -e "         ${legible}${yellow}Bu, yalnızca DNS üzerinden erişim engelleri uyguladıkları anlamına gelir.${reset}"
-    echo -e "         ${legible}${yellow}DNS sorgularınızın şifrelenmiş olması, erişim engellerini aşmak için yeterlidir.${reset}"
+    echo -e "  ${legible}${yellow}${bold}İPUCU  ${reset}${yellow}Erişim engelleri tespit edilmemesi, DPI uygulanmadığı anlamına gelir.${reset}"
+    echo -e "         ${legible}${yellow}Eğer şu anda aktif bir VPN bağlantısı mevcutsa bağlantıyı sonlandırmanız gerekir.${reset}"
+    echo -e "         ${legible}${yellow}Bunlar dışında ISS'nizin yalnızca DNS üzerinden erişim engelleri uygulaması da buna sebeptir.${reset}"
     echo -e "         ${legible}${yellow}Fakat yine de erişim engelleri aşılamıyorsa, cihazınızı yeniden başlatıp tekrar deneyin.${reset}"
   else
-    echo -e "  ${legible}${yellow}${bold}TIP  ${reset}${yellow}No access blocks being detected indicates that your ISP does not apply DPI.${reset}"
-    echo -e "       ${legible}${yellow}This means they only apply access blocks via DNS.${reset}"
-    echo -e "       ${legible}${yellow}Encrypting your DNS queries is sufficient to bypass these access blocks.${reset}"
-    echo -e "       ${legible}${yellow}However, if the access blocks still cannot be bypassed, restart your device and try again.${reset}"
+    echo -e "  ${legible}${yellow}${bold}TIP  ${reset}${yellow}No access blocks being detected means that DPI is not being applied.${reset}"
+    echo -e "       ${legible}${yellow}If a VPN connection is currently active, you need to disconnect it.${reset}"
+    echo -e "       ${legible}${yellow}Besides this, your ISP applying access blocks only at the DNS level can also be the cause.${reset}"
+    echo -e "       ${legible}${yellow}However, if the blocks still can't be bypassed, restart your device and try again.${reset}"
   fi
 
   echo ""
