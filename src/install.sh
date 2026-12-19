@@ -1028,16 +1028,16 @@ else
 
     if echo "${line}" | grep -q "\[attempt [0-9]*\] AVAILABLE"; then
       available_count=$((available_count + 1))
-      progress=$((available_count * 10 + unavailable_count))
-      percent=$((progress * 99 / 1000))
+      progress=$((available_count * 100 + unavailable_count))
+      percent=$((progress * 99 / 10000))
 
       [ "${percent}" -gt 99 ] && percent=99
 
       echo -e "\033[A\r  ${legible}${step_message} ${percent_prefix}${percent}${percent_suffix}${reset}\033[K"
     elif echo "${line}" | grep -q "UNAVAILABLE"; then
       unavailable_count=$((unavailable_count + 1))
-      progress=$((available_count * 10 + unavailable_count))
-      percent=$((progress * 99 / 1000))
+      progress=$((available_count * 100 + unavailable_count))
+      percent=$((progress * 99 / 10000))
 
       [ "${percent}" -gt 99 ] && percent=99
 
