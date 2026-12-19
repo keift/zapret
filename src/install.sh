@@ -1014,9 +1014,9 @@ if [ "${dev}" = true ]; then
   bypass_methods="--dpi-desync=fake --dpi-desync-ttl=3"
 else
   if curl --version | grep -q "HTTP3"; then
-    blockcheck_input="${blockcheck_domain}\n\nN\n\n\nN\n3\n\n\n\n"
+    blockcheck_input="${blockcheck_domain}\n\nN\n\n\nN\n3\nY\n\n\n"
   else
-    blockcheck_input="${blockcheck_domain}\n\nN\n\n\n3\n\n\n\n"
+    blockcheck_input="${blockcheck_domain}\n\nN\n\n\n3\nY\n\n\n"
   fi
 
   blockcheck_results=""
@@ -1026,7 +1026,7 @@ else
   while read -r line; do
     blockcheck_results+="${line}"$'\n'
 
-    if echo "${line}" | grep -q "\[attempt [0-9]*\] AVAILABLE"; then
+    if echo "${line}" | grep -q "!!!!! AVAILABLE !!!!!"; then
       available_count=$((available_count + 1))
       progress=$((available_count * 10 + unavailable_count))
       percent=$((progress * 99 / 1000))
