@@ -1026,10 +1026,10 @@ else
   while read -r line; do
     blockcheck_results+="${line}"$'\n'
 
-    if echo "${line}" | grep -q "!!!!! AVAILABLE !!!!!"; then
+    if echo "${line}" | grep -q "\[attempt [0-9]*\] AVAILABLE"; then
       available_count=$((available_count + 1))
       progress=$((available_count * 10 + unavailable_count))
-      percent=$((progress * 99 / 1000))
+      percent=$((progress * 99 / 10000))
 
       [ "${percent}" -gt 99 ] && percent=99
 
@@ -1037,7 +1037,7 @@ else
     elif echo "${line}" | grep -q "UNAVAILABLE"; then
       unavailable_count=$((unavailable_count + 1))
       progress=$((available_count * 10 + unavailable_count))
-      percent=$((progress * 99 / 1000))
+      percent=$((progress * 99 / 10000))
 
       [ "${percent}" -gt 99 ] && percent=99
 
