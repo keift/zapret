@@ -1022,7 +1022,7 @@ else
   blockcheck_results=""
   available_count=0
   unavailable_count=0
-  
+
   while read -r line; do
     blockcheck_results+="${line}"$'\n'
 
