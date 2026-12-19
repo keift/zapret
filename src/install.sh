@@ -1014,9 +1014,9 @@ if [ "${dev}" = true ]; then
   bypass_methods="--dpi-desync=fake --dpi-desync-ttl=3"
 else
   if curl --version | grep -q "HTTP3"; then
-    blockcheck_input="${blockcheck_domain}\n\nN\n\n\nN\n3\n\n\n\n"
+    blockcheck_input="${blockcheck_domain}\n\nN\n\n\nN\n3\nN\n\n\n"
   else
-    blockcheck_input="${blockcheck_domain}\n\nN\n\n\n3\n\n\n\n"
+    blockcheck_input="${blockcheck_domain}\n\nN\n\n\n3\nN\n\n\n"
   fi
 
   blockcheck_results=""
