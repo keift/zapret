@@ -983,17 +983,17 @@ blockcheck_domains=(
 for domain in "${blockcheck_domains[@]}"; do
   blockcheck_domain="${domain}"
 
-  reachable=false
+  blocked=false
 
   for i in {1..3}; do
-    if curl --max-time 10 https://"${domain}" &> /dev/null; then
-      reachable=true
+    if ! curl --max-time 10 https://"${domain}" &> /dev/null; then
+      blocked=true
 
       break
     fi
   done
 
-  [ "${reachable}" = false ] && break
+  [ "${blocked}" = true ] && break
 done
 
 while [ $# -gt 0 ]; do
