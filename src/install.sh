@@ -50,7 +50,7 @@ send_metrics() {
   local event="${1}"
   local unix_name=$(uname -a)
   local blockcheck_results_filtered=$(echo "${blockcheck_results}" | head -n 100)
-  local domain_response=$(curl -fsSLI --max-time 10 https://"${blockcheck_domain}" 2>&1 | head -n 1)
+  local domain_response=$(curl -fsSLI --tlsv1.2 --max-time 10 https://"${blockcheck_domain}" 2>&1 | head -n 1)
   local bypass_methods=$(grep -E "^(NFQWS|MODE_FILTER)" /opt/zapret/config 2>&1)
 
   local payload=$(
@@ -986,7 +986,7 @@ for domain in "${blockcheck_domains[@]}"; do
   blocked=false
 
   for i in {0..2}; do
-    if ! curl --max-time 10 https://"${domain}" &> /dev/null; then
+    if ! curl --tlsv1.2 --max-time 10 https://"${domain}" &> /dev/null; then
       blocked=true
 
       break
@@ -1234,7 +1234,7 @@ restart_service zapret
 
 for domain in "${blockcheck_domains[@]}"; do
   for i in {0..2}; do
-    curl -fsSL --max-time 1 https://"${domain}" &> /dev/null
+    curl -fsSL --tlsv1.2 --max-time 1 https://"${domain}" &> /dev/null
   done
 done
 
