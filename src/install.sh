@@ -985,7 +985,7 @@ for domain in "${blockcheck_domains[@]}"; do
 
   blocked=false
 
-  for i in {1..3}; do
+  for i in {0..2}; do
     if ! curl --max-time 10 https://"${domain}" &> /dev/null; then
       blocked=true
 
@@ -1067,13 +1067,13 @@ else
     bypass_target="head"
   fi
 
-  if echo "${bypass_results}" | grep -q "ttl"; then
-    bypass_methods=$(echo "${bypass_results}" | grep "ttl" | "${bypass_target}" -n 1)
-  else
-    bypass_methods=$(echo "${bypass_results}" | "${bypass_target}" -n 1)
-  fi
+  bypass_methods=$(echo "${bypass_results}" | sed "s/.* : nfqws //")
 
-  bypass_methods=$(echo "${bypass_methods}" | sed "s/.*nfqws //" | sed -z "s/^[[:space:]]*//; s/[[:space:]]*\$//")
+  if echo "${bypass_methods}" | grep -q "ttl"; then
+    bypass_methods=$(echo "${bypass_methods}" | grep "ttl" | "${bypass_target}" -n 1)
+  else
+    bypass_methods=$(echo "${bypass_methods}" | "${bypass_target}" -n 1)
+  fi
 fi
 
 if echo "${blockcheck_results}" | grep -q "nftables queue support is not available"; then
@@ -1233,7 +1233,7 @@ sed -i "/^NFQWS_OPT=\"/,/^\"/c NFQWS_OPT=\"${bypass_methods} <HOSTLIST>\"" /opt/
 restart_service zapret
 
 for domain in "${blockcheck_domains[@]}"; do
-  for i in {1..3}; do
+  for i in {0..2}; do
     curl -fsSL --max-time 1 https://"${domain}" &> /dev/null
   done
 done
