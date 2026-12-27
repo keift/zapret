@@ -41,8 +41,6 @@ zapret_version="72.13"
 
 last_commit_id=$(curl -fsSL --max-time 10 https://api.github.com/repos/keift/zapret/commits/main 2> "${log_redirects}" | grep -m 1 '"sha":' | cut -d '"' -f 4 | cut -c 1-7)
 
-country_code=$(curl -fsSL --max-time 10 https://ipinfo.io/country 2> "${log_redirects}")
-
 dns_strategy="unknown"
 blockcheck_domain="unknown"
 
@@ -85,10 +83,10 @@ send_metrics() {
       }'
   )
 
-  if [ "${country_code}" = "RU" ]; then
+  if echo "${LANG}" | grep -q "RU"; then
     echo -e "  ${legible}Вы хотите поделиться результатами с ${blue}Keift${legible}?${reset}"
     echo -ne "  ${legible}Это поможет нам улучшить этот инструмент. [${green}Д${legible}/${red}Н${legible}] ${reset}"
-  elif [ "${country_code}" = "TR" ]; then
+  elif echo "${LANG}" | grep -q "TR"; then
     echo -e "  ${legible}Sonuçları ${blue}Keift ${legible}ile paylaşmak ister misiniz?${reset}"
     echo -ne "  ${legible}Bu, aracı geliştirmemize yardımcı olur. [${green}E${legible}/${red}H${legible}] ${reset}"
   else
@@ -102,9 +100,9 @@ send_metrics() {
     read metrics_answer < /dev/tty
   fi
 
-  if [ "${country_code}" = "RU" ]; then
+  if echo "${LANG}" | grep -q "RU"; then
     local acceptance_answer="д"
-  elif [ "${country_code}" = "TR" ]; then
+  elif echo "${LANG}" | grep -q "TR"; then
     local acceptance_answer="e"
   else
     local acceptance_answer="y"
@@ -113,9 +111,9 @@ send_metrics() {
   if [ "${metrics_answer,,}" = "${acceptance_answer}" ]; then
     echo ""
 
-    if [ "${country_code}" = "RU" ]; then
+    if echo "${LANG}" | grep -q "RU"; then
       echo -e "  ${legible}Спасибо за ваш отзыв.${reset}"
-    elif [ "${country_code}" = "TR" ]; then
+    elif echo "${LANG}" | grep -q "TR"; then
       echo -e "  ${legible}Geri bildiriminiz için teşekkürler.${reset}"
     else
       echo -e "  ${legible}Thank you for your feedback.${reset}"
@@ -127,18 +125,18 @@ send_metrics() {
   else
     echo ""
 
-    if [ "${country_code}" = "RU" ]; then
+    if echo "${LANG}" | grep -q "RU"; then
       echo -e "  ${legible}Всё в порядке, ничего не было отправлено.${reset}"
-    elif [ "${country_code}" = "TR" ]; then
+    elif echo "${LANG}" | grep -q "TR"; then
       echo -e "  ${legible}Sorun değil, hiçbir şey paylaşılmadı.${reset}"
     else
       echo -e "  ${legible}That's okay, nothing was shared.${reset}"
     fi
   fi
 
-  if [ "${country_code}" = "RU" ]; then
+  if echo "${LANG}" | grep -q "RU"; then
     echo -e "  ${legible}Нужна помощь? Свяжитесь с нами.${reset}"
-  elif [ "${country_code}" = "TR" ]; then
+  elif echo "${LANG}" | grep -q "TR"; then
     echo -e "  ${legible}Yardıma mı ihtiyacınız var? Bizimle iletişime geçin.${reset}"
   else
     echo -e "  ${legible}Need help? Contact us.${reset}"
@@ -265,9 +263,9 @@ start_service() {
   elif [ "${init_system}" = "rc" ]; then
     /etc/rc.d/rc."${service_name}" start &> "${log_redirects}"
   else
-    if [ "${country_code}" = "RU" ]; then
+    if echo "${LANG}" | grep -q "RU"; then
       echo -e "  ${red}Неподдерживаемая система инициализации.${reset}"
-    elif [ "${country_code}" = "TR" ]; then
+    elif echo "${LANG}" | grep -q "TR"; then
       echo -e "  ${red}Desteklenmeyen başlatma sistemi.${reset}"
     else
       echo -e "  ${red}Unsupported init system.${reset}"
@@ -339,9 +337,9 @@ restart_service() {
   elif [ "${init_system}" = "rc" ]; then
     /etc/rc.d/rc."${service_name}" restart &> "${log_redirects}"
   else
-    if [ "${country_code}" = "RU" ]; then
+    if echo "${LANG}" | grep -q "RU"; then
       echo -e "  ${red}Неподдерживаемая система инициализации.${reset}"
-    elif [ "${country_code}" = "TR" ]; then
+    elif echo "${LANG}" | grep -q "TR"; then
       echo -e "  ${red}Desteklenmeyen başlatma sistemi.${reset}"
     else
       echo -e "  ${red}Unsupported init system.${reset}"
@@ -424,9 +422,9 @@ enable_service() {
   elif [ "${init_system}" = "rc" ]; then
     :
   else
-    if [ "${country_code}" = "RU" ]; then
+    if echo "${LANG}" | grep -q "RU"; then
       echo -e "  ${red}Неподдерживаемая система инициализации.${reset}"
-    elif [ "${country_code}" = "TR" ]; then
+    elif echo "${LANG}" | grep -q "TR"; then
       echo -e "  ${red}Desteklenmeyen başlatma sistemi.${reset}"
     else
       echo -e "  ${red}Unsupported init system.${reset}"
@@ -468,9 +466,9 @@ install_package() {
   elif [ "${package_manager}" = "opkg" ]; then
     opkg install "${package_name}" &> "${log_redirects}"
   else
-    if [ "${country_code}" = "RU" ]; then
+    if echo "${LANG}" | grep -q "RU"; then
       echo -e "  ${red}Неподдерживаемый менеджер пакетов.${reset}"
-    elif [ "${country_code}" = "TR" ]; then
+    elif echo "${LANG}" | grep -q "TR"; then
       echo -e "  ${red}Desteklenmeyen paket yöneticisi.${reset}"
     else
       echo -e "  ${red}Unsupported package manager.${reset}"
@@ -512,9 +510,9 @@ uninstall_package() {
   elif [ "${package_manager}" = "opkg" ]; then
     opkg remove "${package_name}" &> "${log_redirects}"
   else
-    if [ "${country_code}" = "RU" ]; then
+    if echo "${LANG}" | grep -q "RU"; then
       echo -e "  ${red}Неподдерживаемый менеджер пакетов.${reset}"
-    elif [ "${country_code}" = "TR" ]; then
+    elif echo "${LANG}" | grep -q "TR"; then
       echo -e "  ${red}Desteklenmeyen paket yöneticisi.${reset}"
     else
       echo -e "  ${red}Unsupported package manager.${reset}"
@@ -652,9 +650,9 @@ else
   version_text="${gray}v${version}"
 fi
 
-if [ "${country_code}" = "RU" ]; then
+if echo "${LANG}" | grep -q "RU"; then
   echo -e "  ${blue}Keift ${cyan}Установить Zapret ${version_text}${reset}"
-elif [ "${country_code}" = "TR" ]; then
+elif echo "${LANG}" | grep -q "TR"; then
   echo -e "  ${blue}Keift ${cyan}Zapret Kurulumu ${version_text}${reset}"
 else
   echo -e "  ${blue}Keift ${cyan}Install Zapret ${version_text}${reset}"
@@ -663,9 +661,9 @@ fi
 echo ""
 
 if [ "$(uname)" != "Linux" ]; then
-  if [ "${country_code}" = "RU" ]; then
+  if echo "${LANG}" | grep -q "RU"; then
     echo -e "  ${red}Неподдерживаемая система.${reset}"
-  elif [ "${country_code}" = "TR" ]; then
+  elif echo "${LANG}" | grep -q "TR"; then
     echo -e "  ${red}Desteklenmeyen sistem.${reset}"
   else
     echo -e "  ${red}Unsupported system.${reset}"
@@ -677,9 +675,9 @@ if [ "$(uname)" != "Linux" ]; then
 fi
 
 if [ "${EUID}" != "0" ]; then
-  if [ "${country_code}" = "RU" ]; then
+  if echo "${LANG}" | grep -q "RU"; then
     echo -e "  ${red}Недостаточно прав. Попробуйте запустить с помощью этой команды.${reset}"
-  elif [ "${country_code}" = "TR" ]; then
+  elif echo "${LANG}" | grep -q "TR"; then
     echo -e "  ${red}İzinler eksik. Şu komut ile çalıştırmayı deneyin.${reset}"
   else
     echo -e "  ${red}Missing permissions. Try running it with the following command.${reset}"
@@ -694,9 +692,9 @@ if [ "${EUID}" != "0" ]; then
   exit 1
 fi
 
-if [ "${country_code}" = "RU" ]; then
+if echo "${LANG}" | grep -q "RU"; then
   echo -e "  ${legible}Установка зависимостей...${reset}"
-elif [ "${country_code}" = "TR" ]; then
+elif echo "${LANG}" | grep -q "TR"; then
   echo -e "  ${legible}Bağımlılıklar yükleniyor...${reset}"
 else
   echo -e "  ${legible}Installing dependencies...${reset}"
@@ -722,9 +720,9 @@ if ! command -v dig &> /dev/null \
   || ! command -v jq &> /dev/null \
   || ! command -v tar &> /dev/null \
   || ! command -v wget &> /dev/null; then
-  if [ "${country_code}" = "RU" ]; then
+  if echo "${LANG}" | grep -q "RU"; then
     echo -e "  ${red}Ваша система слишком устарела. Пожалуйста, обновите вашу систему.${reset}"
-  elif [ "${country_code}" = "TR" ]; then
+  elif echo "${LANG}" | grep -q "TR"; then
     echo -e "  ${red}Sisteminiz çok eski. Lütfen sisteminizi güncelleyin.${reset}"
   else
     echo -e "  ${red}Your system is too old. Please update your system.${reset}"
@@ -736,9 +734,9 @@ if ! command -v dig &> /dev/null \
 
   echo ""
 
-  if [ "${country_code}" = "RU" ]; then
+  if echo "${LANG}" | grep -q "RU"; then
     echo -e "  ${yellow}${bold}СОВЕТ  ${reset}${yellow}После обновления системы может потребоваться перезагрузить устройство.${reset}"
-  elif [ "${country_code}" = "TR" ]; then
+  elif echo "${LANG}" | grep -q "TR"; then
     echo -e "  ${yellow}${bold}İPUCU  ${reset}${yellow}Sisteminizi güncelledikten sonra cihazınızı yeniden başlatmanız gerekebilir.${reset}"
   else
     echo -e "  ${yellow}${bold}TIP  ${reset}${yellow}You may need to restart your device after updating your system.${reset}"
@@ -753,9 +751,9 @@ if ! command -v dig &> /dev/null \
   exit 1
 fi
 
-if [ "${country_code}" = "RU" ]; then
+if echo "${LANG}" | grep -q "RU"; then
   echo -e "  ${legible}Шифрование DNS-запросов...${reset}"
-elif [ "${country_code}" = "TR" ]; then
+elif echo "${LANG}" | grep -q "TR"; then
   echo -e "  ${legible}DNS sorguları şifreleniyor...${reset}"
 else
   echo -e "  ${legible}Encrypting DNS queries...${reset}"
@@ -821,9 +819,9 @@ else
 
       dnscrypt_config="/etc/dnscrypt-proxy/dnscrypt-proxy.toml"
     else
-      if [ "${country_code}" = "RU" ]; then
+      if echo "${LANG}" | grep -q "RU"; then
         echo -e "  ${red}Ваша система слишком устарела. Пожалуйста, обновите вашу систему.${reset}"
-      elif [ "${country_code}" = "TR" ]; then
+      elif echo "${LANG}" | grep -q "TR"; then
         echo -e "  ${red}Sisteminiz çok eski. Lütfen sisteminizi güncelleyin.${reset}"
       else
         echo -e "  ${red}Your system is too old. Please update your system.${reset}"
@@ -835,9 +833,9 @@ else
 
       echo ""
 
-      if [ "${country_code}" = "RU" ]; then
+      if echo "${LANG}" | grep -q "RU"; then
         echo -e "  ${yellow}${bold}СОВЕТ  ${reset}${yellow}После обновления системы может потребоваться перезагрузить устройство.${reset}"
-      elif [ "${country_code}" = "TR" ]; then
+      elif echo "${LANG}" | grep -q "TR"; then
         echo -e "  ${yellow}${bold}İPUCU  ${reset}${yellow}Sisteminizi güncelledikten sonra cihazınızı yeniden başlatmanız gerekebilir.${reset}"
       else
         echo -e "  ${yellow}${bold}TIP  ${reset}${yellow}You may need to restart your device after updating your system.${reset}"
@@ -898,9 +896,9 @@ EOF
   chattr +i /etc/resolv.conf &> "${log_redirects}"
 fi
 
-if [ "${country_code}" = "RU" ]; then
+if echo "${LANG}" | grep -q "RU"; then
   echo -e "  ${legible}Скачивание Zapret...${reset}"
-elif [ "${country_code}" = "TR" ]; then
+elif echo "${LANG}" | grep -q "TR"; then
   echo -e "  ${legible}Zapret indiriliyor...${reset}"
 else
   echo -e "  ${legible}Downloading Zapret...${reset}"
@@ -912,9 +910,9 @@ rm -rf /opt/zapret &> "${log_redirects}"
 rm -f /tmp/zapret.tar.gz &> "${log_redirects}"
 
 if ! wget -O /tmp/zapret.tar.gz https://github.com/bol-van/zapret/releases/download/v"${zapret_version}"/zapret-v"${zapret_version}".tar.gz &> "${log_redirects}"; then
-  if [ "${country_code}" = "RU" ]; then
+  if echo "${LANG}" | grep -q "RU"; then
     echo -e "  ${red}Произошла ошибка при загрузке.${reset}"
-  elif [ "${country_code}" = "TR" ]; then
+  elif echo "${LANG}" | grep -q "TR"; then
     echo -e "  ${red}İndirme sırasında bir hata oluştu.${reset}"
   else
     echo -e "  ${red}An error occurred during download.${reset}"
@@ -939,9 +937,9 @@ cp -rf /tmp/zapret-v"${zapret_version}" /opt/zapret &> "${log_redirects}"
 
 rm -rf /tmp/zapret-v"${zapret_version}" &> "${log_redirects}"
 
-if [ "${country_code}" = "RU" ]; then
+if echo "${LANG}" | grep -q "RU"; then
   echo -e "  ${legible}Подготовка к установке...${reset}"
-elif [ "${country_code}" = "TR" ]; then
+elif echo "${LANG}" | grep -q "TR"; then
   echo -e "  ${legible}Kuruluma hazırlanıyor...${reset}"
 else
   echo -e "  ${legible}Preparing for installation...${reset}"
@@ -950,11 +948,11 @@ fi
 echo -e "\n\n" | /opt/zapret/install_prereq.sh &> "${log_redirects}"
 /opt/zapret/install_bin.sh &> "${log_redirects}"
 
-if [ "${country_code}" = "RU" ]; then
+if echo "${LANG}" | grep -q "RU"; then
   step_message="Поиск методов обхода блокировок доступа..."
   percent_prefix=""
   percent_suffix="%"
-elif [ "${country_code}" = "TR" ]; then
+elif echo "${LANG}" | grep -q "TR"; then
   step_message="Erişim engelleri aşma yöntemleri aranıyor..."
   percent_prefix="%"
   percent_suffix=""
@@ -1080,9 +1078,9 @@ if echo "${blockcheck_results}" | grep -q "nftables queue support is not availab
   echo -e "Y\n\n" | /opt/zapret/uninstall_easy.sh &> "${log_redirects}"
   rm -rf /opt/zapret &> "${log_redirects}"
 
-  if [ "${country_code}" = "RU" ]; then
+  if echo "${LANG}" | grep -q "RU"; then
     echo -e "  ${red}Ваша система слишком устарела. Пожалуйста, обновите вашу систему.${reset}"
-  elif [ "${country_code}" = "TR" ]; then
+  elif echo "${LANG}" | grep -q "TR"; then
     echo -e "  ${red}Sisteminiz çok eski. Lütfen sisteminizi güncelleyin.${reset}"
   else
     echo -e "  ${red}Your system is too old. Please update your system.${reset}"
@@ -1094,9 +1092,9 @@ if echo "${blockcheck_results}" | grep -q "nftables queue support is not availab
 
   echo ""
 
-  if [ "${country_code}" = "RU" ]; then
+  if echo "${LANG}" | grep -q "RU"; then
     echo -e "  ${yellow}${bold}СОВЕТ  ${reset}${yellow}После обновления системы может потребоваться перезагрузить устройство.${reset}"
-  elif [ "${country_code}" = "TR" ]; then
+  elif echo "${LANG}" | grep -q "TR"; then
     echo -e "  ${yellow}${bold}İPUCU  ${reset}${yellow}Sisteminizi güncelledikten sonra cihazınızı yeniden başlatmanız gerekebilir.${reset}"
   else
     echo -e "  ${yellow}${bold}TIP  ${reset}${yellow}You may need to restart your device after updating your system.${reset}"
@@ -1115,9 +1113,9 @@ if ! echo "${bypass_methods}" | grep -q -- "--"; then
   echo -e "Y\n\n" | /opt/zapret/uninstall_easy.sh &> "${log_redirects}"
   rm -rf /opt/zapret &> "${log_redirects}"
 
-  if [ "${country_code}" = "RU" ]; then
+  if echo "${LANG}" | grep -q "RU"; then
     echo -e "  ${legible}Блокировок доступа не обнаружено.${reset}"
-  elif [ "${country_code}" = "TR" ]; then
+  elif echo "${LANG}" | grep -q "TR"; then
     echo -e "  ${legible}Erişim engelleri tespit edilmedi.${reset}"
   else
     echo -e "  ${legible}No access blocks detected.${reset}"
@@ -1125,12 +1123,12 @@ if ! echo "${bypass_methods}" | grep -q -- "--"; then
 
   echo ""
 
-  if [ "${country_code}" = "RU" ]; then
+  if echo "${LANG}" | grep -q "RU"; then
     echo -e "  ${yellow}${bold}СОВЕТ  ${reset}${yellow}Отсутствие обнаруженных блокировок доступа означает, что DPI не применяется.${reset}"
     echo -e "         ${yellow}Если в данный момент активно VPN-соединение, его необходимо отключить.${reset}"
     echo -e "         ${yellow}Кроме того, причиной может быть и то, что ваш провайдер применяет блокировки только на уровне DNS.${reset}"
     echo -e "         ${yellow}Но если блокировки всё равно не удаётся обойти, перезагрузите устройство и попробуйте снова.${reset}"
-  elif [ "${country_code}" = "TR" ]; then
+  elif echo "${LANG}" | grep -q "TR"; then
     echo -e "  ${yellow}${bold}İPUCU  ${reset}${yellow}Erişim engelleri tespit edilmemesi, DPI uygulanmadığı anlamına gelir.${reset}"
     echo -e "         ${yellow}Eğer şu anda aktif bir VPN bağlantısı mevcutsa bağlantıyı sonlandırmanız gerekir.${reset}"
     echo -e "         ${yellow}Bunlar dışında ISS'nizin yalnızca DNS üzerinden erişim engelleri uygulaması da buna sebeptir.${reset}"
@@ -1151,9 +1149,9 @@ if ! echo "${bypass_methods}" | grep -q -- "--"; then
   exit 0
 fi
 
-if [ "${country_code}" = "RU" ]; then
+if echo "${LANG}" | grep -q "RU"; then
   echo -e "  ${legible}Установка Zapret...${reset}"
-elif [ "${country_code}" = "TR" ]; then
+elif echo "${LANG}" | grep -q "TR"; then
   echo -e "  ${legible}Zapret kuruluyor...${reset}"
 else
   echo -e "  ${legible}Installing Zapret...${reset}"
@@ -1206,9 +1204,9 @@ elif echo "${installation_results}" | grep -q "could not start zapret service"; 
   echo -e "Y\n\n" | /opt/zapret/uninstall_easy.sh &> "${log_redirects}"
   rm -rf /opt/zapret &> "${log_redirects}"
 
-  if [ "${country_code}" = "RU" ]; then
+  if echo "${LANG}" | grep -q "RU"; then
     echo -e "  ${red}Что-то пошло не так.${reset}"
-  elif [ "${country_code}" = "TR" ]; then
+  elif echo "${LANG}" | grep -q "TR"; then
     echo -e "  ${red}Bir şeyler ters gitti.${reset}"
   else
     echo -e "  ${red}Something went wrong.${reset}"
@@ -1238,9 +1236,9 @@ for domain in "${blockcheck_domains[@]}"; do
   done
 done
 
-if [ "${country_code}" = "RU" ]; then
+if echo "${LANG}" | grep -q "RU"; then
   echo -e "  ${legible}Zapret успешно установлен.${reset}"
-elif [ "${country_code}" = "TR" ]; then
+elif echo "${LANG}" | grep -q "TR"; then
   echo -e "  ${legible}Zapret başarıyla kuruldu.${reset}"
 else
   echo -e "  ${legible}Zapret was successfully installed.${reset}"
