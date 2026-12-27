@@ -57,6 +57,7 @@ send_metrics() {
       --arg unix_name "${unix_name}" \
       --arg init_system "${init_system}" \
       --arg package_manager "${package_manager}" \
+      --arg language "${LANG}" \
       --arg dns_strategy "${dns_strategy}" \
       --arg blockcheck_domain "${blockcheck_domain}" \
       --arg blockcheck_results "${blockcheck_results_filtered}" \
@@ -71,6 +72,7 @@ send_metrics() {
           unix_name: $unix_name,
           init_system: $init_system,
           package_manager: $package_manager,
+          language: $language,
           dns_strategy: $dns_strategy,
           blockcheck_domain: $blockcheck_domain,
           blockcheck_results: $blockcheck_results,
