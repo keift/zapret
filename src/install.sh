@@ -57,7 +57,6 @@ send_metrics() {
       --arg unix_name "${unix_name}" \
       --arg init_system "${init_system}" \
       --arg package_manager "${package_manager}" \
-      --arg language "${LANG}" \
       --arg dns_strategy "${dns_strategy}" \
       --arg blockcheck_domain "${blockcheck_domain}" \
       --arg blockcheck_results "${blockcheck_results_filtered}" \
@@ -65,6 +64,7 @@ send_metrics() {
       --arg installation_results "${installation_results}" \
       --arg domain_response "${domain_response}" \
       --arg bypass_methods "${bypass_methods}" \
+      --arg language "${LANG}" \
       --arg parameters "${parameters}" \
       '{
         event: $event,
@@ -72,7 +72,6 @@ send_metrics() {
           unix_name: $unix_name,
           init_system: $init_system,
           package_manager: $package_manager,
-          language: $language,
           dns_strategy: $dns_strategy,
           blockcheck_domain: $blockcheck_domain,
           blockcheck_results: $blockcheck_results,
@@ -80,6 +79,7 @@ send_metrics() {
           installation_results: $installation_results,
           domain_response: $domain_response,
           bypass_methods: $bypass_methods,
+          language: $language,
           parameters: $parameters
         }
       }'
