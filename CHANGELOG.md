@@ -2,18 +2,34 @@
 
 ## v1.4
 
+_Preparing_
+
+<!-- START: release_note -->
+
 ### Added
 
 - **Blockcheck percentage indicator.** View the status as a percentage during the blockcheck.
 
+<!-- END: release_note -->
+
 ## v1.3
+
+_Aug 7, 2026_
+
+<!-- START: release_note -->
 
 ### Added
 
 - **DNS maintainer.** Systemd-resolved maintainer for DNS stability and optimization. ([keift/dnsd](https://github.com/keift/dnsd))
 - **Immutable systems support.** It can be installed on immutable systems.
 
+<!-- END: release_note -->
+
 ## v1.2
+
+_Feb 28, 2026_
+
+<!-- START: release_note -->
 
 ### Added
 
@@ -35,8 +51,16 @@
 - **EOPKG package manager support.** Respect for EOPKG package manager.
 - **OPKG package manager support.** Respect for OPKG package manager.
 
+<!-- END: release_note -->
+
 ## v1.1
+
+_Jan 20, 2026_
+
+<!-- START: release_note -->
 
 ### Added
 
 - **DNSCrypt.** More private and unblockable DNS queries.
+
+<!-- END: release_note -->
